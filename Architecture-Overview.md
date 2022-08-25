@@ -2,7 +2,7 @@ This document describes the layout of the code.  It is intended to help modders 
 
 ## Overview
 
-  - Adds falling blocks (drops) to the game that can also slide down 45 degree slopes.
+  - Adds falling blocks (referred to here as 'drops') to the game that can also slide down 45 degree slopes.
 	
   - The server does regular block moves then client displays it as smooth movement.
 
