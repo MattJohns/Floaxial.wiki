@@ -1,4 +1,4 @@
-# Architecture
+# Architecture Overview
 
 This document describes the layout of the code.  It is intended to help modders who are using it as a library or a starting point for their own algorithms.
 
