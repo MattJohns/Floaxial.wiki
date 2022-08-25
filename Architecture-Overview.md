@@ -1,8 +1,6 @@
-# Architecture Overview
-
 This document describes the layout of the code.  It is intended to help modders who are using it as a library or a starting point for their own algorithms.
 
-Overview
+## Overview
 
   - Adds falling blocks (drops) to the game that can also slide down 45 degree slopes.
 	
