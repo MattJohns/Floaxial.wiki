@@ -33,7 +33,7 @@ There is also the Curseforge page where you can leave a comment about the proble
 
 ## Suggestions
 
-It's fine to leave suggestions in the issue tracking system.
+Suggestions can be left in the GitHub tracking system.
 
 I'm not likely to implement any of them before the roadmap opens up more (2022 dec currently).
 
