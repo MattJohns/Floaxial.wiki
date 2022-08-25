@@ -27,7 +27,7 @@ This software is designed for 3 different groups:
 
 ## Errors and problems
 
-Please create a github issue describing the issue and I will try to find a fix if possible.
+Please create a GitHub issue describing the issue and I will try to find a fix if possible.
 
 There is also the Curseforge page where you can leave a comment about the problem.
 
