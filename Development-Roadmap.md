@@ -1,36 +1,42 @@
 ## Summary
 
+## Completed changes
+
   - 2022 Aug: 
 
     - Physics code complete using motion equations.
 
-    - Tested 1,000 block falling 16 distance each.  No noticable tick latency and client displayed smoothly.
+    - Testing 1,000 block falling 16 distance each.
    
     - Network and data packing complete (32 bit per move on network).
     
     - Custom block render complete.
+
+    - Chaining complete (a long fall split into multiple packets).  Able to tolerate missed handovers due to lag.
+
+    - Drop array now compacts as it iterates rather than a background task.
+
+## Pending
   
   - 2022 Sep:
 
-    - Add chaining of multple moves to prevent jerkiness on client.  Server effectively opens a data stream to client and updates with the new block locations as it falls down a mountain.
+    - Material with individual physics properties and texture (16 types).
     
-    - Allow configurable blocks limited to 16 types.
-    
-    - Add archiving.  Stationary blocks are removed from list and no longer processed, until the terrain changes.
+    - Archiving.  Stationary blocks are removed from list and no longer processed, until the terrain changes.
 
-    - Add pyramid physics: slide down to hole that is 1 block away.
+    - Add pyramid physics: Find hole in sideways direction.
     
   - 2022 Oct:
 
     - Early alpha release.  Missing collisions and other important gameplay elements.
     
-    - Basic water levelling as background task.  It requires storage for pathing towards holes so can be tricky for performance.
+    - Basic water leveling as background task.  It requires storage for pathing towards holes so can be tricky for performance.
 
     - Basic collision against player or other falling blocks.  
     
   - 2022 Nov:
   
-    - Tune code using simulated poor network.
+    - Tune code using a simulated poor network.
         
     - Add simplified rule processor for cellular automata.  That allows many useful features such as plant growth, compost, mineral formation.  It finds a pattern of blocks and randomly replaces with a programmed pattern.
    
@@ -38,6 +44,6 @@
   
     - Add skyblock and beachside mode.  Player starts on a sand pyramid with a tree and they need to build up soil to form a better island.  Lava and ores grow inside the island as it forms.
 
-    - Render needs optimization. Materials need to be grouped and possibly rendered using instancing. 
+    - Render optimize. Materials need to be grouped into separate lists.  Look at render using opengl instancing if vanilla isn't already doing that. 
     
-    - Lighting also needs to be investigated because it's a heavy calculation to do per block.  It's currently being rendered without proper level shading.
+    - Lighting also needs to be investigated because it's a heavy calculation to do per block.  It's currently being rendered without proper level shading.  Best would be to use some rough average until the liquid stops moving, then do a heavy calculation of light.
