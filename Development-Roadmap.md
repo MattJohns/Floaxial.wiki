@@ -4,23 +4,25 @@
 
   - 2022 Aug: 
 
-    - Physics code complete using motion equations.
+    - Physics code using motion equations.
 
-    - Testing 1,000 block falling 16 distance each.
+    - Test 1,000 block falling 16 distance each.
    
-    - Network and data packing complete (32 bit per move on network).
+    - Network and data packing (32 bit per move on network).
     
-    - Custom block render complete.
+    - Direct block render without vanilla entities.
 
-    - Chaining complete (a long fall split into multiple packets).  Able to tolerate missed handovers due to lag.
+    - Chaining complete (a long fall split into multiple packets).
 
-    - Drop array now compacts as it iterates rather than a background task.
+    - Tolerate missed chain handovers due to lag.
+
+    - Compact server drop list as it iterates rather than a background task.
+
+    - Statistics command.
 
 ## Pending
   
   - 2022 Sep:
-
-    - Statistics.
 
     - Movement between sections.
 
