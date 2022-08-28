@@ -10,6 +10,18 @@ This document describes the layout of the code.  It is intended to help modders 
 
     - Drops timeout from inactivity and turn back into regular blocks.  Until the terrain changes near them. 			
 
+  - Physics
+	
+    - The client uses regular physics formulas for acceleration and velocity.
+		
+    - Each drop in height is equal to one energy unit.
+		
+    - Velocity is energy squared without any proper constants from the equations.
+		
+    - Solid blocks like sand check each side for a 45 degree slope which gives a pyramid shape for all sand piles.
+		
+    - Water performs pyramid physics and then more complicated leveling functions that run at low speed. That way large volumes of water sort their general shape out quickly and then go into a finer leveling phase.  
+
   - Server
 
     - Holds list of all drops and processes them each tick.
@@ -37,25 +49,13 @@ This document describes the layout of the code.  It is intended to help modders 
 
     - Client receives a move list packet from server.  It then places each move into a central animation list so it can be rendered.
 		
-    - The animation list holds all drop currently falling.  If there are no free slots then any future animations are invisible until room opens up.
+    - The animation list holds all drops currently falling.  If there are no free slots then any future animations are invisible until room opens up.
 		
     - Special handling is required for moves that have fallen maximum distance (16).  The next move needs to be chained together so that it's smooth without any delay.
 		
     - Chained moves arrive on the client and find their previous link using a hash map.  They then calculate the exact floating point time they should start rather than a quantized tick value.
 
-    - The animation list is backed by an index queue which adds complexity but allows it to be a fast array instead of a map or something heavy.
-
-  - Physics
-	
-    - The client uses regular physics formulas for acceleration and velocity.
-		
-    - Each drop in height is equal to one energy unit.
-		
-    - Velocity is energy squared without any proper constants from the equations.
-		
-    - Solid blocks like sand check each side for a 45 degree slope which gives a pyramid shape for all sand piles.
-		
-    - Water performs pyramid physics and then more complicated leveling functions that run at low speed. That way large volumes of water sort their general shape out quickly and then go into a finer leveling phase.   
+    - The animation list is backed by an index queue which adds complexity but allows it to be a fast array instead of a map or something heavy. 
 
   - Rate limiting
 
