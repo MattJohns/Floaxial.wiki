@@ -37,11 +37,11 @@ This document describes the layout of the code.  It is intended to help modders 
 
     - Client receives a move list packet from server.  It then places each move into a central animation list so it can be rendered.
 		
-    - The animation list is a fixed size array that holds all blocks that are currently falling.  If there are no free slots then any future animations are invisible until room opens up.
+    - The animation list holds all drop currently falling.  If there are no free slots then any future animations are invisible until room opens up.
 		
     - Special handling is required for moves that have fallen maximum distance (16).  The next move needs to be chained together so that it's smooth without any delay.
 		
-    - Chained moves go into a map instead of directly into animation list.  Once the previous chain link finishes it then finds the map entry with that block location to hand over the animation array slot.
+    - Chained moves arrive on the client and find their previous link using a hash map.  They then calculate the exact floating point time they should start rather than a quantized tick value.
 
     - The animation list is backed by an index queue which adds complexity but allows it to be a fast array instead of a map or something heavy.
 
