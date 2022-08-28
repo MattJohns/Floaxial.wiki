@@ -14,13 +14,13 @@ This document describes the layout of the code.  It is intended to help modders 
 	
     - The client uses regular physics formulas for acceleration and velocity.
 		
-    - Each drop in height is equal to one energy unit.
+    - Each change in height is equal to one energy unit.
 		
-    - Velocity is energy squared without any proper constants from the equations.
+    - Energy is velocity squared.
 		
     - Solid blocks like sand check each side for a 45 degree slope which gives a pyramid shape for all sand piles.
 		
-    - Water performs pyramid physics and then more complicated leveling functions that run at low speed. That way large volumes of water sort their general shape out quickly and then go into a finer leveling phase.  
+    - Water performs pyramid physics and then more complicated leveling functions that run at low speed.
 
   - Server
 
