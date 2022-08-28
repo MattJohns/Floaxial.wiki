@@ -24,6 +24,8 @@
   
   - 2022 Sep:
 
+    - Physics damping.
+
     - Movement between sections.
 
     - During level load queue drops into the processing list.
