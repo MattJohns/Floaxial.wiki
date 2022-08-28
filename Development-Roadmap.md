@@ -20,6 +20,14 @@
   
   - 2022 Sep:
 
+    - Statistics.
+
+    - Movement between sections.
+
+    - During level load queue drops into the processing list.
+
+    - Compact render list.
+
     - Material with individual physics properties and texture (16 types).
     
     - Archiving.  Stationary blocks are removed from list and no longer processed, until the terrain changes.
