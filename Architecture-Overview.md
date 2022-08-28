@@ -2,11 +2,13 @@ This document describes the layout of the code.  It is intended to help modders 
 
 ## Overview
 
-  - Adds falling blocks to the game that can also slide down 45 degree slopes.  The code refers to them as Drops.
-	
-  - The server does regular block moves then client displays it as smooth movement.
+  - Gameplay
 
-  - Drops timeout from inactivity and turn back into regular blocks.  Until the terrain	changes near them. 			
+    - Adds falling blocks to the game that can also slide down 45 degree slopes.  The code refers to them as Drops.
+	
+    - The server does discrete block moves then client displays it as smooth movement.
+
+    - Drops timeout from inactivity and turn back into regular blocks.  Until the terrain changes near them. 			
 
   - Server
 
@@ -54,3 +56,33 @@ This document describes the layout of the code.  It is intended to help modders 
     - Solid blocks like sand check each side for a 45 degree slope which gives a pyramid shape for all sand piles.
 		
     - Water performs pyramid physics and then more complicated leveling functions that run at low speed. That way large volumes of water sort their general shape out quickly and then go into a finer leveling phase.   
+
+  - Rate limiting
+
+    - It's not possible to update every block every cycle for a large world so various speed limits are needed:
+
+      - Chunks processed per tick
+
+      - Render distance
+
+      - Moves rendered per tick
+
+      - Fall distance before splitting into 2 moves
+
+      - Velocity
+
+      - Activity timeout before converting to a static block
+
+      - Memory allocation
+    
+    - These values let you customize the product for different terrains and gameplay types.
+
+      - Large worlds may have millions of drops active.  That requires strict limits on chunks per
+tick to avoid server load.
+
+      - Special materials like liquid metal can have very high update rates if they are rare for your specific modpack.  With lower rates for things like sand that are more common in the world.
+
+      - Skyblock is ideal because there is rarely more than 1,000 chunk sections active.  So rates can be quite high.
+
+    - The mod is able to adjust some of these limits based on usage.  That can help for machine dependent things like rendering speed.
+
