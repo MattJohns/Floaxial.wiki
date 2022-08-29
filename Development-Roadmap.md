@@ -44,6 +44,8 @@
     
     - Basic water leveling as background task.  It requires storage for pathing towards holes so can be tricky for performance.
 
+    - Solid stone: Cave-in if air below, unless it touches another stone that is supported.  Support means it has > 0 stone directly below.
+
     - Basic collision against player or other falling blocks.  
     
   - 2022 Nov:
