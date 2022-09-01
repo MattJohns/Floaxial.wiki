@@ -20,13 +20,21 @@
 
     - Statistics command.
 
+  - 2022 Sep:
+
+    - Movement between sections.
+
+    - Fixed decimal timing (replaced need for chaining on client).
+
 ## Pending
   
   - 2022 Sep:
 
-    - Physics damping.
+    - Pyramid physics: Find hole in sideways direction.
 
-    - Movement between sections.
+    - Physics collision.
+
+    - Physics damping.
 
     - During level load queue drops into the processing list.
 
@@ -36,8 +44,6 @@
     
     - Archiving.  Stationary blocks are removed from list and no longer processed, until the terrain changes.
 
-    - Add pyramid physics: Find hole in sideways direction.
-    
   - 2022 Oct:
 
     - Early alpha release.  Missing collisions and other important gameplay elements.
