@@ -26,22 +26,11 @@ This document describes the layout of the code.  It is intended to help modders 
 
     - Holds list of all drops and processes them each tick.
 
-    - Drop object:	
-      - material (4 bit)
-      - block location
-      - velocity stored as energy (velocity squared)
-      - velocity direction
-      - timeout counter
-
-    - Drops are packed into 32 bit integers and stored in a flat array.
-
     - Each chunk section (16 size cube) keeps its own array of drops and is processed as a unit.
 		
-    - Removed items are marked with a flag and the drop lists are trimmed in the background.
+    - Removed items are marked with a flag and the drop lists are trimmed as they are iterated.
 		
-    - Server moves each drop up to 16 distance and sends that move information to client.
-		
-    - It also schedules a block update for when the animation ends and the real block appears at destination.
+    - Block update is scheduled for when the animation ends and the real block appears at destination.
 		
   - Client
 
@@ -51,12 +40,6 @@ This document describes the layout of the code.  It is intended to help modders 
 		
     - The animation list holds all drops currently falling.  If there are no free slots then any future animations are invisible until room opens up.
 		
-    - Special handling is required for moves that have fallen maximum distance (16).  The next move needs to be chained together so that it's smooth without any delay.
-		
-    - Chained moves arrive on the client and find their previous link using a hash map.  They then calculate the exact floating point time they should start rather than a quantized tick value.
-
-    - The animation list is backed by an index queue which adds complexity but allows it to be a fast array instead of a map or something heavy. 
-
   - Rate limiting
 
     - It's not possible to update every block every cycle for a large world so various speed limits are needed:
@@ -67,15 +50,13 @@ This document describes the layout of the code.  It is intended to help modders 
 
       - Moves rendered per tick
 
-      - Fall distance before splitting into 2 moves
-
       - Velocity
 
       - Activity timeout before converting to a static block
 
       - Memory allocation
     
-    - These values let you customize the product for different terrains and gameplay types.
+    - These rate configuration lets you customize the product for different terrains and gameplay types.
 
       - Large worlds may have millions of drops active.  That requires strict limits on chunks per
 tick to avoid server load.
